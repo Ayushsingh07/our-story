@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush & Khushi — Our Story in Numbers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #141416;
+    --bg3: #1a1a1d;
+    --card: #1e1e22;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0ede8;
+    --muted: #8a8680;
+    --accent: #e8614a;
+    --pink: #d4537e;
+    --gold: #c9a96e;
+    --teal: #4aada8;
+    --blue: #5b8fd4;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(13,13,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(212,83,126,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 24px;
+    border: 1px solid rgba(212,83,126,0.3); padding: 5px 16px; border-radius: 20px;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 90px);
+    line-height: 1.1; font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 48px; }
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+    border-top: 1px solid var(--border); padding-top: 40px; width: 100%; max-width: 600px;
+  }
+  .hero-stat-val { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--text); }
+  .hero-stat-label { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* SECTIONS */
+  section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px); font-weight: 700;
+    margin-bottom: 8px; line-height: 1.2;
+  }
+  .section-desc { font-size: 15px; color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+
+  /* METRIC CARDS */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px; margin-bottom: 48px;
+  }
+  .metric-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 20px 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .metric-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .metric-card .val {
+    font-family: 'Playfair Display', serif; font-size: 36px;
+    line-height: 1; margin-bottom: 6px;
+  }
+  .metric-card .lbl { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  .metric-card .sub { font-size: 11px; color: rgba(138,134,128,0.6); margin-top: 2px; }
+
+  /* CHART CARDS */
+  .chart-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px 28px 20px;
+    margin-bottom: 24px;
+  }
+  .chart-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .chart-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* SENDER SPLIT */
+  .sender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+  .sender-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 24px;
+  }
+  .sender-name { font-family:'Playfair Display',serif; font-size: 22px; margin-bottom: 4px; }
+  .sender-stat { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .progress-bg { background: rgba(255,255,255,0.07); border-radius: 4px; height: 4px; }
+  .progress-fill { height: 4px; border-radius: 4px; }
+  .pct { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .emoji-strip { font-size: 22px; letter-spacing: 4px; margin-top: 16px; }
+  .top-words { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .word-pill {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border);
+  }
+
+  /* EMOJI SECTION */
+  .emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px,1fr)); gap: 12px; margin-bottom: 32px; }
+  .emoji-tile {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 12px; text-align: center;
+    transition: transform .2s;
+  }
+  .emoji-tile:hover { transform: scale(1.06); }
+  .emoji-big { font-size: 32px; display: block; margin-bottom: 6px; }
+  .emoji-cnt { font-family:'Playfair Display',serif; font-size: 18px; }
+  .emoji-name { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* FIGHT TIMELINE */
+  .fight-timeline { position: relative; margin-bottom: 48px; }
+  .fight-timeline::before {
+    content:''; position:absolute; left:24px; top:0; bottom:0; width:1px;
+    background: var(--border);
+  }
+  .fight-item {
+    display: flex; gap: 20px; margin-bottom: 20px; align-items: flex-start;
+    padding-left: 4px;
+  }
+  .fight-dot {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; border: 2px solid;
+    position: relative; z-index: 1;
+  }
+  .fight-body {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px; flex: 1;
+  }
+  .fight-date { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .fight-desc { font-size: 14px; }
+  .fight-intensity { 
+    display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* INSIGHT BOXES */
+  .insight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+  .insight-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 22px;
+    border-left: 3px solid;
+  }
+  .insight-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .insight-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* QUOTE CARD */
+  .quote-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px;
+    position: relative; margin-bottom: 24px;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif; font-size: 80px; line-height: 0.5;
+    color: rgba(201,169,110,0.2); position: absolute; top: 32px; left: 28px;
+  }
+  .quote-text { font-family:'Playfair Display',serif; font-size: 20px; font-style: italic; line-height: 1.5; padding-left: 20px; }
+  .quote-attr { font-size: 12px; color: var(--muted); margin-top: 16px; padding-left: 20px; letter-spacing: .06em; }
+
+  /* HEATMAP */
+  .heatmap-grid {
+    display: grid; grid-template-columns: repeat(24,1fr); gap: 4px;
+    margin-bottom: 8px;
+  }
+  .heat-cell {
+    aspect-ratio: 1; border-radius: 3px;
+  }
+  .heat-labels { display: grid; grid-template-columns: repeat(24,1fr); gap: 4px; }
+  .heat-label { font-size: 9px; color: var(--muted); text-align: center; }
+
+  /* LEGEND */
+  .legend { display: flex; gap: 20px; margin-bottom: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted);
+  }
+  footer .heart { color: var(--pink); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* RESPONSIVE */
+  @media(max-width:700px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .sender-grid { grid-template-columns: 1fr; }
+    .insight-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+  }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">A & K</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#timing">Timing</a></li>
+    <li><a href="#emotions">Emotions</a></li>
+    <li><a href="#fights">Fights</a></li>
+    <li><a href="#love">Love</a></li>
+    <li><a href="#style">Style</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">December 2025 – May 2026</div>
+  <h1>Ayush <em>&</em> Khushi</h1>
+  <p class="hero-sub">Every message, every emoji, every fight and every "I love you" — turned into data.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-val" id="counter-msgs">0</div>
+      <div class="hero-stat-label">Messages</div>
+    </div>
+    <div>
+      <div class="hero-stat-val" id="counter-days">0</div>
+      <div class="hero-stat-label">Days chatted</div>
+    </div>
+    <div>
+      <div class="hero-stat-val" id="counter-words">0</div>
+      <div class="hero-stat-label">Words exchanged</div>
+    </div>
+    <div>
+      <div class="hero-stat-val" id="counter-emoji">0</div>
+      <div class="hero-stat-label">Emojis sent</div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</div>
+
+<hr class="divider">
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-label fade-in">Chapter 01</div>
+  <h2 class="section-title fade-in">The big picture</h2>
+  <p class="section-desc fade-in">Six months of texts, memes, love confessions, overthinking and midnight rambles.</p>
+
+  <div class="metric-grid fade-in">
+    <div class="metric-card"><div class="val" style="color:var(--blue)">41,777</div><div class="lbl">Total messages</div><div class="sub">excl. Meta AI</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--pink)">131</div><div class="lbl">Days chatted</div><div class="sub">out of ~151 days</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--gold)">89</div><div class="lbl">Day streak</div><div class="sub">longest unbroken run</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--teal)">319</div><div class="lbl">Msgs / day</div><div class="sub">on average</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--accent)">1,626</div><div class="lbl">Most in one day</div><div class="sub">Apr 11, 2026</div></div>
+    <div class="metric-card"><div class="val" style="color:#a78bfa">205k</div><div class="lbl">Total words</div><div class="sub">combined</div></div>
+  </div>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Messages per month</div>
+    <div class="chart-sub">How your conversation grew from a slow start to an avalanche in April</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#5b8fd4"></span>Ayush</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#d4537e"></span>Khushi</div>
+    </div>
+    <div class="chart-wrap" style="height:260px">
+      <canvas id="monthlyChart" aria-label="Monthly messages chart"></canvas>
+    </div>
+  </div>
+
+  <div class="sender-grid fade-in">
+    <div class="sender-card">
+      <div class="sender-name">Ayush</div>
+      <div class="sender-stat">23,924 messages · 128,937 words</div>
+      <div class="progress-bg"><div class="progress-fill" style="width:57%;background:var(--blue)"></div></div>
+      <div class="pct">57% of the conversation</div>
+      <div class="emoji-strip">😭 🥲 😌 👀 😏 🤣</div>
+      <div class="top-words">
+        <span class="word-pill">tum</span><span class="word-pill">baby</span><span class="word-pill">mujhe</span>
+        <span class="word-pill">yess</span><span class="word-pill">ary</span><span class="word-pill">abhi</span>
+        <span class="word-pill">baat</span><span class="word-pill">aaj</span>
+      </div>
+    </div>
+    <div class="sender-card">
+      <div class="sender-name">Khushi 🌷</div>
+      <div class="sender-stat">17,853 messages · 76,386 words</div>
+      <div class="progress-bg"><div class="progress-fill" style="width:43%;background:var(--pink)"></div></div>
+      <div class="pct">43% of the conversation</div>
+      <div class="emoji-strip">😂 💗 😭 🙂 🤭 🥲</div>
+      <div class="top-words">
+        <span class="word-pill">mujhe</span><span class="word-pill">tum</span><span class="word-pill">yess</span>
+        <span class="word-pill">abi</span><span class="word-pill">pta</span><span class="word-pill">thik</span>
+        <span class="word-pill">phr</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TOPICS -->
+<section id="topics">
+  <div class="section-label fade-in">Chapter 02</div>
+  <h2 class="section-title fade-in">What you talk about</h2>
+  <p class="section-desc fade-in">Food beats love. Barely.</p>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Top conversation topics</div>
+    <div class="chart-sub">Detected from 40,530 text messages using keyword analysis</div>
+    <div class="chart-wrap" style="height:280px">
+      <canvas id="topicsChart" aria-label="Top topics bar chart"></canvas>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TIMING -->
+<section id="timing">
+  <div class="section-label fade-in">Chapter 03</div>
+  <h2 class="section-title fade-in">When you talk</h2>
+  <p class="section-desc fade-in">Night owls who peak at 5pm — the evening hours are your home.</p>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Messages by hour of day</div>
+    <div class="chart-sub">Combined activity across all 131 days — 3–7 PM is your golden window</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#5b8fd4"></span>Ayush</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#d4537e"></span>Khushi</div>
+    </div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="hourChart" aria-label="Hour of day activity chart"></canvas>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="fade-in">
+    <div class="chart-card">
+      <div class="chart-title">Day of week</div>
+      <div class="chart-sub">Saturdays are your busiest — weekdays stay active too</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="dowChart" aria-label="Day of week chart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Who texts first?</div>
+      <div class="chart-sub">Pretty even — Khushi edges it by 5 days</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="firstChart" aria-label="Who texts first doughnut chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="metric-grid fade-in">
+    <div class="metric-card"><div class="val" style="color:var(--blue)">2.2<span style="font-size:18px"> min</span></div><div class="lbl">Ayush avg reply</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--pink)">3.1<span style="font-size:18px"> min</span></div><div class="lbl">Khushi avg reply</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--gold)">68</div><div class="lbl">Days Khushi texted first</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--teal)">63</div><div class="lbl">Days Ayush texted first</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EMOTIONS -->
+<section id="emotions">
+  <div class="section-label fade-in">Chapter 04</div>
+  <h2 class="section-title fade-in">Love vs tension</h2>
+  <p class="section-desc fade-in">April was simultaneously your most romantic and most turbulent month.</p>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Relationship arc — love vs fight signals</div>
+    <div class="chart-sub">Month-by-month emotional tone of the chat</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#d4537e"></span>Love signals</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#e24b4a"></span>Fight signals</div>
+    </div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="arcChart" aria-label="Relationship arc chart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">"I love you" over time</div>
+    <div class="chart-sub">Combined ILY count per month — Ayush says it 174 times, Khushi 98 times</div>
+    <div class="chart-wrap" style="height:180px">
+      <canvas id="ilyChart" aria-label="ILY count over time"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-row fade-in">
+    <div class="insight-card" style="border-color:var(--pink)">
+      <h4>ILY count</h4>
+      <p>Ayush said "I love you" 174 times vs Khushi's 98. He's more verbally expressive with love.</p>
+    </div>
+    <div class="insight-card" style="border-color:var(--gold)">
+      <h4>GM / GN count</h4>
+      <p>Together: 95 good mornings, 290 good nights. Khushi sends more good nights (167 vs 123).</p>
+    </div>
+    <div class="insight-card" style="border-color:var(--teal)">
+      <h4>Most romantic day</h4>
+      <p>April 11, 2026 — 105 love signals in one day. Also your most active day ever (1,626 msgs).</p>
+    </div>
+    <div class="insight-card" style="border-color:var(--blue)">
+      <h4>Peak warmth period</h4>
+      <p>April 11–13 were back-to-back love peaks. Something special happened those three days.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FIGHTS -->
+<section id="fights">
+  <div class="section-label fade-in">Chapter 05</div>
+  <h2 class="section-title fade-in">The rough patches</h2>
+  <p class="section-desc fade-in">10 fight episodes detected. You always made up — the 135 apology messages prove it.</p>
+
+  <div class="metric-grid fade-in">
+    <div class="metric-card"><div class="val" style="color:var(--accent)">10</div><div class="lbl">Fight episodes</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--accent)">22</div><div class="lbl">Longest fight (days)</div><div class="sub">Apr 6 – May 1</div></div>
+    <div class="metric-card"><div class="val" style="color:#f09595">Feb 14</div><div class="lbl">Valentine's fight</div><div class="sub">yes, really</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--teal)">135</div><div class="lbl">Apology msgs</div><div class="sub">in the big fight alone</div></div>
+  </div>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Fights per month</div>
+    <div class="chart-sub">Feb & March were the stormiest — 3 fights each</div>
+    <div class="chart-wrap" style="height:180px">
+      <canvas id="fightMonthChart" aria-label="Fights per month bar chart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">What the big fight was about</div>
+    <div class="chart-sub">Apr 6 – May 1 · 19,403 messages · theme breakdown by mention count</div>
+    <div class="chart-wrap" style="height:260px">
+      <canvas id="fightThemeChart" aria-label="Fight themes horizontal bar chart"></canvas>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:24px" class="fade-in">Fight timeline</h3>
+  <div class="fight-timeline fade-in">
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.1);border-color:rgba(226,75,74,0.4);color:#e24b4a">1</div>
+      <div class="fight-body">
+        <div class="fight-date">Jan 25–26, 2026 · 2 days</div>
+        <div class="fight-desc">First major tension. Short but sharp — likely insecurity/jealousy early in the relationship.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.1);color:#f09595">Intensity: 12</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.1);border-color:rgba(226,75,74,0.4);color:#e24b4a">2</div>
+      <div class="fight-body">
+        <div class="fight-date">Jan 29–31, 2026 · 2 days</div>
+        <div class="fight-desc">Second fight just days after the first resolved — a rocky end to January.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.1);color:#f09595">Intensity: 10</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.15);border-color:rgba(226,75,74,0.5);color:#e24b4a">3</div>
+      <div class="fight-body">
+        <div class="fight-date">Feb 8–11, 2026 · 4 days</div>
+        <div class="fight-desc">Longest February fight. Trust and communication issues escalating.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.12);color:#f09595">Intensity: 15</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.15);border-color:rgba(226,75,74,0.5);color:#e24b4a">4</div>
+      <div class="fight-body">
+        <div class="fight-date">Feb 14, 2026 · Valentine's Day</div>
+        <div class="fight-desc">A fight on Valentine's Day itself. Short but memorable for all the wrong reasons.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.12);color:#f09595">Intensity: 8</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.1);border-color:rgba(226,75,74,0.3);color:#e24b4a">5–6</div>
+      <div class="fight-body">
+        <div class="fight-date">Feb 20 & Mar 6, 2026 · 1 day each</div>
+        <div class="fight-desc">Two brief flare-ups — quickly resolved both times.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.08);color:#f09595">Intensity: 4 each</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.18);border-color:rgba(226,75,74,0.6);color:#e24b4a">7</div>
+      <div class="fight-body">
+        <div class="fight-date">Mar 9–11, 2026 · 3 days</div>
+        <div class="fight-desc">A returning tension — similar themes to earlier fights. Jealousy and overthinking.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.12);color:#f09595">Intensity: 14</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.2);border-color:rgba(226,75,74,0.7);color:#e24b4a">8</div>
+      <div class="fight-body">
+        <div class="fight-date">Mar 16–22, 2026 · 6 days</div>
+        <div class="fight-desc">The second biggest fight — highest intensity before April. Something serious was unresolved.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.15);color:#f09595">Intensity: 48</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.3);border-color:var(--accent);color:var(--accent)">9</div>
+      <div class="fight-body" style="border-color:rgba(226,75,74,0.3)">
+        <div class="fight-date">Apr 6 – May 1, 2026 · 22 days 🔥</div>
+        <div class="fight-desc">The biggest fight. Triggered by post-intimacy emotional spiral. Core issues: jealousy (838 mentions), physical intimacy confusion (556), family pressure (253), and trust (89). Despite 135 apologies, the tension lasted almost a month.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.2);color:var(--accent)">Intensity: 238 — highest ever</span>
+      </div>
+    </div>
+    <div class="fight-item">
+      <div class="fight-dot" style="background:rgba(226,75,74,0.12);border-color:rgba(226,75,74,0.4);color:#e24b4a">10</div>
+      <div class="fight-body">
+        <div class="fight-date">May 4–7, 2026 · 3 days</div>
+        <div class="fight-desc">Recent tension — possibly lingering effects from the big fight. Still unfolding.</div>
+        <span class="fight-intensity" style="background:rgba(226,75,74,0.1);color:#f09595">Intensity: 25</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LOVE -->
+<section id="love">
+  <div class="section-label fade-in">Chapter 06</div>
+  <h2 class="section-title fade-in">The sweet side</h2>
+  <p class="section-desc fade-in">Through all of it — 272 "I love you"s, 385 GMs and GNs, and 945 pink hearts.</p>
+
+  <div class="quote-card fade-in">
+    <div class="quote-mark">"</div>
+    <div class="quote-text">How lucky I am that I am going to kiss a goddess today</div>
+    <div class="quote-attr">— Ayush, Feb 6, 2026</div>
+  </div>
+  <div class="quote-card fade-in">
+    <div class="quote-mark">"</div>
+    <div class="quote-text">I Love you too Ayush ❣️</div>
+    <div class="quote-attr">— Khushi, Mar 1, 2026</div>
+  </div>
+
+  <div class="metric-grid fade-in" style="margin-top:32px">
+    <div class="metric-card"><div class="val" style="color:var(--pink)">174</div><div class="lbl">ILY by Ayush</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--pink)">98</div><div class="lbl">ILY by Khushi</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--gold)">95</div><div class="lbl">Good mornings</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--gold)">290</div><div class="lbl">Good nights</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--accent)">945</div><div class="lbl">💗 sent</div></div>
+    <div class="metric-card"><div class="val" style="color:var(--teal)">395</div><div class="lbl">❤️ sent</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EMOJIS -->
+<section>
+  <div class="section-label fade-in">Chapter 07</div>
+  <h2 class="section-title fade-in">Your emoji language</h2>
+  <p class="section-desc fade-in">😭 is king with 1,755 uses. You cry-emoji everything.</p>
+
+  <div class="emoji-grid fade-in">
+    <div class="emoji-tile"><span class="emoji-big">😭</span><div class="emoji-cnt">1,755</div><div class="emoji-name">crying</div></div>
+    <div class="emoji-tile"><span class="emoji-big">💗</span><div class="emoji-cnt">945</div><div class="emoji-name">pink heart</div></div>
+    <div class="emoji-tile"><span class="emoji-big">😂</span><div class="emoji-cnt">847</div><div class="emoji-name">joy</div></div>
+    <div class="emoji-tile"><span class="emoji-big">😌</span><div class="emoji-cnt">825</div><div class="emoji-name">relieved</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🥲</span><div class="emoji-cnt">824</div><div class="emoji-name">smile-cry</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🙂</span><div class="emoji-cnt">722</div><div class="emoji-name">slight smile</div></div>
+    <div class="emoji-tile"><span class="emoji-big">👀</span><div class="emoji-cnt">704</div><div class="emoji-name">eyes</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🤣</span><div class="emoji-cnt">602</div><div class="emoji-name">ROFL</div></div>
+    <div class="emoji-tile"><span class="emoji-big">😏</span><div class="emoji-cnt">588</div><div class="emoji-name">smirk</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🤭</span><div class="emoji-cnt">405</div><div class="emoji-name">giggle</div></div>
+    <div class="emoji-tile"><span class="emoji-big">❤️</span><div class="emoji-cnt">395</div><div class="emoji-name">heart</div></div>
+    <div class="emoji-tile"><span class="emoji-big">😤</span><div class="emoji-cnt">287</div><div class="emoji-name">steaming</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🥰</span><div class="emoji-cnt">249</div><div class="emoji-name">hearts face</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🥹</span><div class="emoji-cnt">217</div><div class="emoji-name">holding tears</div></div>
+    <div class="emoji-tile"><span class="emoji-big">🙃</span><div class="emoji-cnt">213</div><div class="emoji-name">upside down</div></div>
+  </div>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Emoji personality comparison</div>
+    <div class="chart-sub">Top 6 emojis — how each of you uses them differently</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#5b8fd4"></span>Ayush</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#d4537e"></span>Khushi</div>
+    </div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="emojiCompChart" aria-label="Emoji comparison chart"></canvas>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- STYLE -->
+<section id="style">
+  <div class="section-label fade-in">Chapter 08</div>
+  <h2 class="section-title fade-in">Texting style</h2>
+  <p class="section-desc fade-in">Ayush writes longer messages and says I love you more. Khushi replies slightly slower but texts first more often.</p>
+
+  <div class="chart-card fade-in">
+    <div class="chart-title">Average message length (words)</div>
+    <div class="chart-sub">Ayush averages 5.6 words per message vs Khushi's 4.4</div>
+    <div class="chart-wrap" style="height:160px">
+      <canvas id="lengthChart" aria-label="Message length chart"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-row fade-in">
+    <div class="insight-card" style="border-color:var(--blue)">
+      <h4>Ayush texts more</h4>
+      <p>57% of all messages and 63% of all words. He writes longer messages on average (5.6 words vs 4.4).</p>
+    </div>
+    <div class="insight-card" style="border-color:var(--pink)">
+      <h4>Khushi texts first more</h4>
+      <p>She started the conversation 68 days vs Ayush's 63 — a slim but consistent lead.</p>
+    </div>
+    <div class="insight-card" style="border-color:var(--teal)">
+      <h4>Ayush replies faster</h4>
+      <p>Average reply time: 2.2 min (Ayush) vs 3.1 min (Khushi). Both are practically instant.</p>
+    </div>
+    <div class="insight-card" style="border-color:var(--gold)">
+      <h4>Shared vocabulary</h4>
+      <p>Both of you use "tum", "mujhe", "yess" constantly. "yess" (double-s) is clearly your thing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:12px">Ayush & Khushi</p>
+  <p>Dec 2025 – May 2026 · 41,777 messages · one story <span class="heart">♥</span></p>
+  <p style="margin-top:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase">Built from Messenger data · Made with love</p>
+</footer>
+
+<script>
+// ---- COUNTER ANIMATION ----
+function animateCounter(el, target, suffix, duration) {
+  let start = 0; const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.round(start).toLocaleString() + (suffix || '');
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    animateCounter(document.getElementById('counter-msgs'), 41777, '', 1800);
+    animateCounter(document.getElementById('counter-days'), 131, '', 1200);
+    animateCounter(document.getElementById('counter-words'), 205323, '', 2000);
+    animateCounter(document.getElementById('counter-emoji'), 8900, '+', 1500);
+  }, 400);
+});
+
+// ---- FADE IN OBSERVER ----
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// ---- CHART DEFAULTS ----
+const gc = 'rgba(255,255,255,0.05)';
+const tc = '#6b6860';
+Chart.defaults.color = tc;
+Chart.defaults.borderColor = gc;
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+
+// ---- MONTHLY ----
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26'],
+    datasets: [
+      { label: 'Ayush', data: [772,1776,3405,4446,11142,1581], backgroundColor: '#5b8fd4', stack: 's', borderRadius: 4 },
+      { label: 'Khushi', data: [607,1339,2671,3346,8262,1183], backgroundColor: '#d4537e', stack: 's', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, ticks: { autoSkip: false }, grid: { display: false } },
+      y: { stacked: true, ticks: { callback: v => v >= 1000 ? (v/1000)+'k' : v }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- TOPICS ----
+new Chart(document.getElementById('topicsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Food & eating','Love & affection','Compliments & flirting','Future plans','GM / GN greetings','Fighting / arguments','Studies & college','Missing each other'],
+    datasets: [{ data: [1442,1264,906,715,687,326,270,158], backgroundColor: ['#5b8fd4','#d4537e','#c9a96e','#4aada8','#a78bfa','#e24b4a','#6b9e5e','#d4537e'], borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: tc }, grid: { color: gc } },
+      y: { ticks: { color: '#a09d98', font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+
+// ---- HOUR ----
+const hours = Array.from({length:24},(_,i)=>i+':00');
+const aHour = [15,242,572,982,1074,931,880,757,742,688,854,1028,1115,1027,1715,2359,1886,2700,2525,1366,424,36,2,4];
+const kHour = [58,270,492,849,820,789,662,490,579,451,627,699,767,748,1322,1697,1372,2084,1780,963,298,35,0,1];
+new Chart(document.getElementById('hourChart'), {
+  type: 'line',
+  data: {
+    labels: hours,
+    datasets: [
+      { label: 'Ayush', data: aHour, borderColor: '#5b8fd4', backgroundColor: 'rgba(91,143,212,0.08)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 },
+      { label: 'Khushi', data: kHour, borderColor: '#d4537e', backgroundColor: 'rgba(212,83,126,0.06)', fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { autoSkip: true, maxTicksLimit: 8, color: tc }, grid: { display: false } },
+      y: { ticks: { color: tc, callback: v => v >= 1000 ? (v/1000)+'k' : v }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- DOW ----
+new Chart(document.getElementById('dowChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [
+      { label: 'Ayush', data: [3104,3158,3649,3563,2743,3967,3740], backgroundColor: '#5b8fd4', borderRadius: 3, stack: 's' },
+      { label: 'Khushi', data: [2370,2430,2653,2592,1941,2940,2927], backgroundColor: '#d4537e', borderRadius: 3, stack: 's' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, ticks: { color: tc }, grid: { display: false } },
+      y: { stacked: true, ticks: { color: tc, callback: v => v >= 1000 ? (v/1000)+'k' : v }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- WHO TEXTS FIRST ----
+new Chart(document.getElementById('firstChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Khushi', 'Ayush'],
+    datasets: [{ data: [68, 63], backgroundColor: ['#d4537e','#5b8fd4'], borderWidth: 0, hoverOffset: 6 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '70%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.raw + ' days' } }
+    }
+  }
+});
+
+// ---- ARC ----
+new Chart(document.getElementById('arcChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26'],
+    datasets: [
+      { label: 'Love', data: [22,24,49,217,1102,138], backgroundColor: '#d4537e', borderRadius: 4 },
+      { label: 'Fight', data: [5,31,45,79,188,42], backgroundColor: '#e24b4a', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { autoSkip: false, color: tc }, grid: { display: false } },
+      y: { ticks: { color: tc, callback: v => v >= 1000 ? (v/1000)+'k' : v }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- ILY ----
+new Chart(document.getElementById('ilyChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan 26','Feb 26','Mar 26','Apr 26','May 26'],
+    datasets: [{
+      label: 'ILY', data: [6,3,39,193,31],
+      borderColor: '#d4537e', backgroundColor: 'rgba(212,83,126,0.1)',
+      fill: true, tension: 0.4, pointRadius: 4, borderWidth: 2,
+      pointBackgroundColor: '#d4537e'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { autoSkip: false, color: tc }, grid: { display: false } },
+      y: { ticks: { color: tc }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- FIGHTS PER MONTH ----
+new Chart(document.getElementById('fightMonthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan 26','Feb 26','Mar 26','Apr 26','May 26'],
+    datasets: [{ data: [2,3,3,1,1], backgroundColor: ['#e24b4a','#e24b4a','#e24b4a','#f09595','#f09595'], borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { autoSkip: false, color: tc }, grid: { display: false } },
+      y: { min:0, max:4, ticks: { stepSize:1, color: tc }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- FIGHT THEMES ----
+new Chart(document.getElementById('fightThemeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jealousy & insecurity','Physical intimacy','Family & future','Apologies & patch up','Trust issues','Overthinking','Feeling ignored','Toxic behaviour'],
+    datasets: [{ data: [838,556,253,135,89,49,43,24], backgroundColor: ['#e24b4a','#d85a30','#ba7517','#4aada8','#7f77dd','#5b8fd4','#6b9e5e','#f09595'], borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: tc }, grid: { color: gc } },
+      y: { ticks: { color: '#a09d98', font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+
+// ---- EMOJI COMPARISON ----
+new Chart(document.getElementById('emojiCompChart'), {
+  type: 'bar',
+  data: {
+    labels: ['😭','😂','💗','🥲','😌','👀'],
+    datasets: [
+      { label: 'Ayush', data: [1105,29,240,623,585,553], backgroundColor: '#5b8fd4', borderRadius: 4 },
+      { label: 'Khushi', data: [650,818,705,201,240,151], backgroundColor: '#d4537e', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: tc, font: { size: 18 } }, grid: { display: false } },
+      y: { ticks: { color: tc }, grid: { color: gc } }
+    }
+  }
+});
+
+// ---- LENGTH ----
+new Chart(document.getElementById('lengthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Ayush', 'Khushi'],
+    datasets: [{ data: [5.6, 4.4], backgroundColor: ['#5b8fd4','#d4537e'], borderRadius: 8, barThickness: 60 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: '#d0ccc8', font: { size: 15 } }, grid: { display: false } },
+      y: { min: 0, max: 8, ticks: { color: tc, callback: v => v + ' words' }, grid: { color: gc } }
+    }
+  }
+});
+</script>
+</body>
+</html>
